@@ -24,25 +24,119 @@ heroVisual.addEventListener("mouseleave", function() {
 }
 
 // *******************************************************************************************
-// product
+// products data
 
-const productButtons = document.querySelectorAll(".product-details-btn");
-productButtons.forEach(function(button) {
-    button.addEventListener("click", function() {
-        const productCard = button.closest(".product-card");
-        const productDetails = productCard.querySelector(".product-details");
+const products = [
+    {
+        name: "Oil Control Cleanser",
+        price: 18,
+        skinType: "Oily Skin",
+        image: "images/products/clean.png",
+        badge: "NEW",
+        category: "cleanser",
+        description: "A gentle cleanser for oily skin."
+    },
 
-        if (!productDetails) {
-            return;
-        }
+    {
+        name: "Hydrating Cleanser",
+        price: 18,
+        skinType: "Normal & Dry Skin",
+        image: "images/products/clean.png",
+        badge: "NEW",
+        category: "cleanser",
+        description: "A gentle cleanser for normal and dry skin."
+    }
 
-        productDetails.hidden = ! productDetails.hidden;
+             
+    
+];
+// *************************************************************************************
+// display products
 
-        if (productDetails.hidden) {
-            button.textContent = "View Details";
-        } else {
-            button.textContent = "Hide Details"
-        }
+const productsContainer = document.querySelector("#productsContainer");
 
+if (productsContainer) {
+    products.forEach(function(product) {
+
+    
+    });
+
+products.forEach(function(product) {
+    const productCard = `<div class="product-card" data-category="${product.category}">
+    <span class="product-badge">${product.badge}</span>
+
+    <img src="${product.image}" alt="${product.name}" class="product-image">
+
+    <h3>${product.name}</h3>
+
+    <p class="product-price">${product.price}$</p>
+
+    <button class="product-details-btn" type="button">View Details</button>
+
+    <button class="add-cart-btn" type="button">
+
+    <i class="bi bi-bag-plus"></i>Add to Cart</button>
+
+    <div class="product-details" hidden>
+
+    <p>${product.description}</p>
+
+    <small>${product.skinType}</small>
+
+    </div>
+    </div>
+
+    `;
+
+    productsContainer.insertAdjacentHTML("beforeend", productCard);
+});
+}
+// ********************************************************************************
+
+productsContainer.addEventListener("click", function(event) {
+    const button = event.target.closest(".product-details-btn");
+
+    if (!button) return;
+    const productCard = button.closest(".product-card");
+    const productDetails = productCard.querySelector(".product-details");
+
+    if (!productDetails) return;
+
+    productDetails.hidden = !productDetails.hidden;
+
+    button.textContent = productDetails.hidden ? "View Details" : "Hide Details";
+});
+// **************************************************************************************
+
+// product category filter
+
+// const categoryButtons = document.querySelectorAll(".products-category");
+const categoryContainer = document.querySelector(".products-category");
+const categoryButtons = categoryContainer.querySelectorAll("span");
+
+console.log("HTML loaded:", document.readyState);
+console.log("Category buttons:", categoryButtons.length);
+
+
+categoryButtons.forEach(function(categoryButton) {
+    categoryButton.addEventListener("click", function() {
+        const selectedCategory = categoryButton.dataset.filter;
+
+        categoryButtons.forEach(function(button) {
+            button.classList.remove("category-active");
+        });
+
+        categoryButton.classList.add("category-active");
+        const allProductCards = document.querySelectorAll("#productsContainer .product-card");
+
+        allProductCards.forEach(function(productCard) {
+            const productCategory = productCard.dataset.category;
+
+            if (selectedCategory === "all" || productCategory === selectedCategory) {
+                productCard.style.display = "";
+            } else {
+                productCard.style.display = "none";
+            }
+        });
     });
 });

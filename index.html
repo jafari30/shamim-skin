@@ -114,19 +114,18 @@
         </div>
 
         <div class="products-category">
-            <span class="category-active">All Products</span>
-            <span>Cleansers</span>
-            <span>Moisturizer</span>
-            <span>Serum</span>
-            <span>Body Care</span>
-
+            <span class="category-active" data-filter="all">All Products</span>
+            <span data-filter="cleanser">Cleansers</span>
+            <span data-filter="moisturizer">Moisturizer</span>
+            <span data-filter="serum">Serum</span>
+            <span data-filter="body-care">Body Care</span>
         </div>
 
-        <div class="products-container">
+        <div class="products-container" id="productsContainer">
 
             <!-- product 1 -->
-             <div class="product-card">
-                <span class="product-badge">DESTSELLER</span>
+             <div class="product-card" data-category="cleanser">
+                <span class="product-badge">BESTSELLER</span>
                 <img src="images/products/clean.png" alt="SHAMIM SKIN Gentle Cleanser" class="product-image">
                 <h3>Gentle Cleanser</h3>
                 <p class="product-price">18$</p>
@@ -140,7 +139,7 @@
              </div>
 
              <!-- product 2 -->
-              <div class="product-card">
+              <div class="product-card" data-category="moisturizer">
                 <span class="product-badge">NEW</span>
                 <img src="images/products/moistur.png" alt="SHAMIM SKIN Hydrating Cream" class="product-image">
                 <h3>Hydrating Cream</h3>
@@ -155,7 +154,7 @@
               </div>
 
               <!-- product 3 -->
-               <div class="product-card">
+               <div class="product-card" data-category="serum">
                 <img src="images/products/serum (1).png" alt="SHAMIM SKIN Serum" class="product-image">
                 <h3>Glow Serum</h3>
                 <p class="product-price">30$</p>
@@ -170,7 +169,7 @@
                </div>
                
                <!-- product 4 -->
-               <div class="product-card">
+               <div class="product-card" data-category="body-care">
                 <img src="images/products/hand.png" alt="SHAMIM SKIN Hand and Body Moisturizing Cream" class="product-image">
                 <h3>Hand and Body Cream</h3>
                 <p class="product-price">25$</p>
@@ -336,7 +335,7 @@
 
    
    
-     <script src="js/script.js"></script>
+     <script src="js/script.js" defer></script>
 
     
 </body>
