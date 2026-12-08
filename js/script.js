@@ -54,6 +54,11 @@ const products = [
 // display products
 
 const productsContainer = document.querySelector("#productsContainer");
+const cartCount = document.querySelector(".cart-count");
+let cartItems = [];
+const cartIcon = document.querySelector(".cart-icon");
+const cartPanel = document.querySelector("#cartPanel");
+const cartItemsContainer = document.querySelector("#cartItems");
 
 if (productsContainer) {
     products.forEach(function(product) {
@@ -139,4 +144,71 @@ categoryButtons.forEach(function(categoryButton) {
             }
         });
     });
+});
+// **********************************************************************************
+function updateCart() {
+
+    cartItemsContainer.innerHTML = "";
+
+    cartItems.forEach(function(item, index) {
+        cartItemsContainer.innerHTML += `
+        <div class="cart-item">
+        <p>${item.name}</p>
+        <span>${item.price}</span>
+        <button class="remove-cart-item" data-index="${index}">Remove</button>
+        </div>
+        `;
+    });
+
+    // calculate total price
+    
+    const totalPrice = cartItems.reduce(function(total, item) {
+            return total + parseFloat(item.price.replace("$", ""));
+        }, 0);
+
+        document.querySelector("#cartTotal").textContent = "$" + totalPrice;
+
+
+        cartCount.textContent = cartItems.length;
+    }
+
+    // add product to cart
+
+productsContainer.addEventListener("click", function(event) {
+    if (event.target.classList.contains("add-cart-btn")) {
+        const productCard = event.target.closest(".product-card");
+
+        const productName = productCard.querySelector("h3").textContent;
+        const productPrice = productCard.querySelector(".product-price").textContent;
+
+        cartItems.push({
+            name: productName,
+            price: productPrice
+        });
+
+        updateCart();
+
+        console.log("Cart items:", cartItems);
+  
+    }
+});
+
+// remove products from cart
+cartItemsContainer.addEventListener("click", function(event) {
+    if (event.target.classList.contains("remove-cart-item")) {
+        const selectedIndex = Number(event.target.dataset.index);
+        cartItems.splice(selectedIndex, 1);
+
+        updateCart();
+    }
+});
+
+// open and close cart panel
+
+cartIcon.addEventListener("click", function(event) {
+    event.preventDefault();
+    console.log("Cart icon clicked");
+    cartPanel.classList.toggle("cart-open");
+
+    console.log("Panel classes:", cartPanel.className);
 });

@@ -40,7 +40,7 @@
 
                 <a href="#" aria-label="Wishlist"><i class="bi bi-heart"></i></a>
 
-                <a href="#" aria-label="shopping Cart"><i class="bi bi-bag"></i></a>
+                <a href="#" class="cart-icon" aria-label="shopping Cart"><i class="bi bi-bag"></i><span class="cart-count">0</span></a>
              </div>
 
         </div>
@@ -56,6 +56,21 @@
              <a href="#">Contact</a>
              
          </nav>
+
+         <div class="cart-panel" id="cartPanel">
+            <h3>Your Shopping Cart</h3>
+            <div class="cart-items" id="cartItems"></div>
+
+            <div class="cart-total">
+                <span>Total</span>
+                <strong id="cartTotal">0$</strong>
+
+            </div>
+
+         </div>
+
+
+        
 
     </header>
 
