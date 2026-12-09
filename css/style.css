@@ -1403,3 +1403,128 @@ a {
     font-family: 'Playfair Display', serif;
     font-size: 20px;
 }
+/* ************************************************************* */
+
+/* shopping cart item */
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid #E8EFEA;
+}
+
+.cart-item p {
+    flex: 1;
+    margin: 0;
+    color: #30483E;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.cart-item span {
+    color: #64866D;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cart-item .remove-cart-item {
+    padding: 6px 10px;
+    border: 1px solid #E4EFE5;
+    border-radius: 20px;
+    background: #F7FAF7;
+    color: #789A8B;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.cart-item .remove-cart-item:hover {
+    background: #E4EFE5;
+    color: #30483E;
+}
+
+.cart-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 1px solid #E4EFE5;
+    color: #30483E;
+    font-size: 14px;
+}
+
+.cart-total strong {
+    color: #64866D;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.checkout-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 30px;
+    background: #789A8B;
+    color: #FFFFFF;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.checkout-btn:hover {
+    background: #64866D;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(100, 134, 109, 0.18);
+}
+
+/* cart panel title */
+
+.cart-panel-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.cart-panel-title h3 {
+    margin: 0;
+}
+
+/* close cart button */
+
+.close-cart {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: #F2F7F3;
+    color: #64866D;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-cart:hover {
+    background: #E4EFE5;
+    color: #30483E;
+    transform: rotate(90deg);
+}

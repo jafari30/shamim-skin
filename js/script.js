@@ -55,7 +55,7 @@ const products = [
 
 const productsContainer = document.querySelector("#productsContainer");
 const cartCount = document.querySelector(".cart-count");
-let cartItems = [];
+let cartItems = JSON.parse(localStorage.getItem("shamimCart")) || [];
 const cartIcon = document.querySelector(".cart-icon");
 const cartPanel = document.querySelector("#cartPanel");
 const cartItemsContainer = document.querySelector("#cartItems");
@@ -170,7 +170,11 @@ function updateCart() {
 
 
         cartCount.textContent = cartItems.length;
+
+        localStorage.setItem("shamimCart", JSON.stringify(cartItems));
     }
+
+    updateCart();
 
     // add product to cart
 
@@ -211,4 +215,33 @@ cartIcon.addEventListener("click", function(event) {
     cartPanel.classList.toggle("cart-open");
 
     console.log("Panel classes:", cartPanel.className);
+});
+// ************************************************************************
+// هشدار checkoutButton
+const checkoutButton = document.querySelector(".checkout-btn");
+checkoutButton.addEventListener("click", function() {
+    if (cartItems.length === 0) {
+        alert("Your cart is empty.");
+    } else {
+        alert("Thank you! Your order is being prepared.");
+    }
+});
+
+// ********************************************************************************
+// کارکرد گزینه X
+const closeCartButton = document.querySelector(".close-cart");
+closeCartButton.addEventListener("click", function() {
+    cartPanel.classList.remove("cart-open");
+});
+
+document.addEventListener("click", function(event) {
+
+    const clickedInsideCart = cartPanel.contains(event.target);
+    const clickedCartIcon = cartIcon.contains(event.target);
+
+    if(!clickedInsideCart && !clickedCartIcon) {
+
+        cartPanel.classList.remove("cart-open");
+
+    }
 });
