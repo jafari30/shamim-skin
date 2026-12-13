@@ -56,6 +56,23 @@ const products = [
 const productsContainer = document.querySelector("#productsContainer");
 const cartCount = document.querySelector(".cart-count");
 let cartItems = JSON.parse(localStorage.getItem("shamimCart")) || [];
+
+let wishlistItems = JSON.parse(localStorage.getItem("shamimWishlist")) || [];
+
+const wishlistCount = document.querySelector(".wishlist-count");
+const wishlistIcon = document.querySelector(".wishlist-icon");
+const wishlistPanel = document.querySelector("#wishlistPanel");
+const wishlistItemsContainer = document.querySelector("#wishlistItems");
+function updateWishlistCount() {
+    wishlistCount.textContent = wishlistItems.length;
+}
+
+wishlistIcon.addEventListener("click", function(event) {
+    event.preventDefault();
+    renderWishlist();
+    wishlistPanel.classList.toggle("wishlist-open");
+});
+
 const cartIcon = document.querySelector(".cart-icon");
 const cartPanel = document.querySelector("#cartPanel");
 const cartItemsContainer = document.querySelector("#cartItems");
@@ -245,3 +262,85 @@ document.addEventListener("click", function(event) {
 
     }
 });
+
+// ***************************************************************************************
+
+
+productsContainer.addEventListener("click", function(event) {
+    const wishlistButton = event.target.closest(".wishlist-btn");
+   
+
+    if (wishlistButton) {
+        wishlistButton.classList.toggle("active");
+
+        const heartIcon = wishlistButton.querySelector("i");
+        const productCard = wishlistButton.closest(".product-card");
+        const productName = productCard.querySelector("h3").textContent
+
+        if (wishlistButton.classList.contains("active")) {
+            heartIcon.classList.remove("bi-heart");
+            heartIcon.classList.add("bi-heart-fill");
+            wishlistItems.push(productName);
+        } else {
+            heartIcon.classList.remove("bi-heart-fill");
+            heartIcon.classList.add("bi-heart");
+
+            wishlistItems = wishlistItems.filter(function(item) {
+                return item !== productName
+            });
+        }
+
+        localStorage.setItem("shamimWishlist", JSON.stringify(wishlistItems)
+    );
+
+    updateWishlistCount();
+    }
+});
+
+document.querySelectorAll(".product-card").forEach(function(productCard) {
+    const productName = productCard.querySelector("h3").textContent;
+
+    if (wishlistItems.includes(productName)) {
+        const wishlistButton = productCard.querySelector(".wishlist-btn");
+
+        wishlistButton.classList.add("active");
+        const heartIcon = wishlistButton.querySelector("i");
+        heartIcon.classList.remove("bi-heart");
+        heartIcon.classList.add("bi-heart-fill");
+    }
+});
+
+updateWishlistCount();
+
+function renderWishlist() {
+    wishlistItemsContainer.innerHTML = "";
+    if (wishlistItems.length === 0) {
+        wishlistItemsContainer.innerHTML = `
+        <p class="empty-wishlist">Your wishlist is empty.</p>
+
+        `;
+
+        return;
+    }
+
+    document.querySelectorAll(".product-card").forEach(function(productCard) {
+        const productName = productCard.querySelector("h3").textContent;
+
+        if (wishlistItems.includes(productName)) {
+            const productPrice = productCard.querySelector(".product-price").textContent;
+            const wishlistProduct = document.createElement("div");
+
+            wishlistProduct.classList.add("wishlist-product");
+
+            wishlistProduct.innerHTML = `
+            <div>
+              <h4>${productName}</h4>
+              <p>${productPrice}</p>
+            </div>
+
+            `;
+
+            wishlistItemsContainer.appendChild(wishlistProduct);
+        }
+    });
+}
