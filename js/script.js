@@ -328,15 +328,20 @@ function renderWishlist() {
 
         if (wishlistItems.includes(productName)) {
             const productPrice = productCard.querySelector(".product-price").textContent;
+            const productImage = productCard.querySelector("img").src;
             const wishlistProduct = document.createElement("div");
 
             wishlistProduct.classList.add("wishlist-product");
 
             wishlistProduct.innerHTML = `
-            <div>
+              <img src="${productImage}" alt="${productName}">
+            <div class="wishlist-product-info">
               <h4>${productName}</h4>
               <p>${productPrice}</p>
             </div>
+            <button class="remove-wishlist-btn" data-name="${productName}">
+              <i class="bi bi-trash3"></i>
+            </button>
 
             `;
 
@@ -344,3 +349,35 @@ function renderWishlist() {
         }
     });
 }
+
+wishlistItemsContainer.addEventListener("click", function(event) {
+    const removeButton = event.target.closest(".remove-wishlist-btn");
+
+    if (!removeButton) {
+        return;
+    }
+
+    const productName = removeButton.dataset.name;
+    const productCards = document.querySelectorAll(".product-card");
+    productCards.forEach(function(productCard) {
+        const name = productCard.querySelector("h3").textContent;
+
+        if (name === productName) {
+            const wishlistButton = productCard.querySelector(".wishlist-btn");
+            wishlistButton.classList.remove("active");
+            const hearIcon = wishlistButton.querySelector("i");
+
+            hearIcon.classList.remove("bi-hear-fill");
+            hearIcon.classList.add("bi-heart");
+        }
+    });
+
+    wishlistItems = wishlistItems.filter(function(item) {
+        return item !== productName;
+    });
+
+    localStorage.setItem("shamimWishlist", JSON.stringify(wishlistItems));
+
+    updateWishlistCount();
+    renderWishlist();
+});
