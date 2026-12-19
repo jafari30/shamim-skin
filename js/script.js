@@ -45,6 +45,26 @@ const products = [
         badge: "NEW",
         category: "cleanser",
         description: "A gentle cleanser for normal and dry skin."
+    },
+
+    {
+        name: "Hydrating Cleanser",
+        price: 18,
+        skinType: "Normal & Dry Skin",
+        image: "images/products/clean.png",
+        badge: "NEW",
+        category: "cleanser",
+        description: "A gentle cleanser for normal and dry skin."
+    },
+
+    {
+        name: "Hydrating Cleanser",
+        price: 18,
+        skinType: "Normal & Dry Skin",
+        image: "images/products/clean.png",
+        badge: "NEW",
+        category: "cleanser",
+        description: "A gentle cleanser for normal and dry skin."
     }
 
              
@@ -73,6 +93,12 @@ wishlistIcon.addEventListener("click", function(event) {
     wishlistPanel.classList.toggle("wishlist-open");
 });
 
+const closeWishlist = document.querySelector(".close-wishlist");
+closeWishlist.addEventListener("click", function() {
+    wishlistPanel.classList.remove("wishlist-open");
+});
+
+
 const cartIcon = document.querySelector(".cart-icon");
 const cartPanel = document.querySelector("#cartPanel");
 const cartItemsContainer = document.querySelector("#cartItems");
@@ -88,6 +114,10 @@ products.forEach(function(product) {
     <span class="product-badge">${product.badge}</span>
 
     <img src="${product.image}" alt="${product.name}" class="product-image">
+
+    <button class="wishlist-btn" type="button">
+      <i class="bi bi-heart"></i>
+    </button>
 
     <h3>${product.name}</h3>
 
@@ -168,11 +198,27 @@ function updateCart() {
     cartItemsContainer.innerHTML = "";
 
     cartItems.forEach(function(item, index) {
+
+        if (!item.quantity){
+            item.quantity = 1;
+        }
         cartItemsContainer.innerHTML += `
         <div class="cart-item">
+
+        <img src="${item.image}" alt="${item.name}" class="cart-product-image">
+
+        <div class="cart-item-info">
         <p>${item.name}</p>
         <span>${item.price}</span>
+
+        <div class="cart-quantity">
+        <button calss="quantity-minus" data-index="${index}" type="button">-</button>
+        <span>${item.quantity}</span>
+        <button calss="quantity-plus" data-index="${index}" type="button">+</button>
+        </div>
+        
         <button class="remove-cart-item" data-index="${index}">Remove</button>
+        </div>
         </div>
         `;
     });
@@ -180,13 +226,18 @@ function updateCart() {
     // calculate total price
     
     const totalPrice = cartItems.reduce(function(total, item) {
-            return total + parseFloat(item.price.replace("$", ""));
+        const price = parseFloat(item.price.replace(/[^0-9]/g, ""));
+            return total + (price * item.quantity);
         }, 0);
 
         document.querySelector("#cartTotal").textContent = "$" + totalPrice;
 
+        const totalQuantity = cartItems.reduce(function(total, item) {
+            return total + item.quantity;
+        }, 0);
 
-        cartCount.textContent = cartItems.length;
+
+        cartCount.textContent = totalQuantity;
 
         localStorage.setItem("shamimCart", JSON.stringify(cartItems));
     }
@@ -201,11 +252,23 @@ productsContainer.addEventListener("click", function(event) {
 
         const productName = productCard.querySelector("h3").textContent;
         const productPrice = productCard.querySelector(".product-price").textContent;
+        const productImage = productCard.querySelector("img").src;
 
-        cartItems.push({
-            name: productName,
-            price: productPrice
+        const existingProduct  = cartItems.find(function(item) {
+            return item.name === productName;
         });
+        if (existingProduct) {
+            existingProduct.quantity++;
+        } else {
+
+            cartItems.push({
+                name: productName,
+                price: productPrice,
+                image: productImage,
+                quantity: 1
+            });
+        }
+
 
         updateCart();
 
@@ -216,14 +279,50 @@ productsContainer.addEventListener("click", function(event) {
 
 // remove products from cart
 cartItemsContainer.addEventListener("click", function(event) {
-    if (event.target.classList.contains("remove-cart-item")) {
-        const selectedIndex = Number(event.target.dataset.index);
+    event.stopPropagation();
+
+    const clickedButton = event.target.closest("button");
+
+    if (!clickedButton) {
+        return;
+        
+    }
+
+    const selectedIndex = Number(clickedButton.dataset.index);
+
+    if (Number.isNaN(selectedIndex) || !cartItems[selectedIndex]) {
+        return;
+    }
+
+    if (clickedButton.classList.contains("quantity-plus")) {
+
+        cartItems[selectedIndex].quantity++;
+
+        updateCart();
+
+    }
+
+    else if (clickedButton.classList.contains("quantity-minus")) {
+
+        if (cartItems[selectedIndex].quantity > 1) {
+            cartItems[selectedIndex].quantity--;
+        } else {
+            cartItems.splice(selectedIndex, 1);
+        }
+
+        updateCart();
+    }
+
+    else if (clickedButton.classList.contains("remove-cart-item")) {
         cartItems.splice(selectedIndex, 1);
 
         updateCart();
     }
-});
 
+});
+// تا اینجا
+
+       
 // open and close cart panel
 
 cartIcon.addEventListener("click", function(event) {
