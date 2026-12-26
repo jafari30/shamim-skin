@@ -212,9 +212,9 @@ function updateCart() {
         <span>${item.price}</span>
 
         <div class="cart-quantity">
-        <button calss="quantity-minus" data-index="${index}" type="button">-</button>
+        <button class="quantity-minus" data-index="${index}" type="button">-</button>
         <span>${item.quantity}</span>
-        <button calss="quantity-plus" data-index="${index}" type="button">+</button>
+        <button class="quantity-plus" data-index="${index}" type="button">+</button>
         </div>
         
         <button class="remove-cart-item" data-index="${index}">Remove</button>
@@ -333,15 +333,7 @@ cartIcon.addEventListener("click", function(event) {
     console.log("Panel classes:", cartPanel.className);
 });
 // ************************************************************************
-// هشدار checkoutButton
-const checkoutButton = document.querySelector(".checkout-btn");
-checkoutButton.addEventListener("click", function() {
-    if (cartItems.length === 0) {
-        alert("Your cart is empty.");
-    } else {
-        alert("Thank you! Your order is being prepared.");
-    }
-});
+
 
 // ********************************************************************************
 // کارکرد گزینه X
@@ -479,4 +471,29 @@ wishlistItemsContainer.addEventListener("click", function(event) {
 
     updateWishlistCount();
     renderWishlist();
+});
+
+// ********************************************************************************************************
+
+// checkout panel 
+const checkoutButton = document.querySelector(".checkout-btn");
+const checkoutPanel = document.querySelector("#checkoutPanel");
+const closeCheckout = document.querySelector(".close-checkout");
+
+checkoutButton.addEventListener("click", function() {
+    console.log("Cheakout button click");
+
+    if (cartItems.length === 0) {
+        alert("Your cart is empty.");
+        return;
+    }
+
+
+    checkoutPanel.classList.add("cheakout-open");
+    console.log(checkoutPanel.className);
+    cartPanel.classList.remove("cart-open");
+});
+
+closeCheckout.addEventListener("click", function() {
+    checkoutPanel.classList.remove("checkout-open");
 });

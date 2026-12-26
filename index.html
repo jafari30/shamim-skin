@@ -78,6 +78,33 @@
 
          </div>
 
+         <!-- checkout panel -->
+          <div class="checkout-panel" id="checkoutPanel">
+            <div class="checkout-header">
+                <h3>Checkout</h3>
+                <button class="close-checkout" type="button">&times</button>
+
+            </div>
+
+            <p class="checkout-subtitle">Complate your order</p>
+
+            <form id="checkoutForm">
+
+                <label for="checkoutName">Full Name</label>
+                <input type="text" id="checkoutName" placeholder="Enter your Name" required>
+                <label for="checkoutEmail">Email Address</label>
+                <textarea id="checkoutAddress" placeholder="Enter your address" required></textarea>
+                <div class="checkout-total">
+                    <span>Order Total</span>
+                    <strong id="checkoutTotal">$0</strong>
+
+                </div>
+
+                <button class="place-order-btn" type="submit">Place Order</button>
+            </form>
+
+          </div>
+
          <!-- پنل علاقمندی ها -->
           <div class="wishlist-panel" id="wishlistPanel">
 
