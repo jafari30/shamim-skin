@@ -489,11 +489,28 @@ checkoutButton.addEventListener("click", function() {
     }
 
 
-    checkoutPanel.classList.add("cheakout-open");
+    document.querySelector("#checkoutTotal").textContent = document.querySelector("#cartTotal").textContent;
+    checkoutPanel.classList.add("checkout-open");
     console.log(checkoutPanel.className);
+
     cartPanel.classList.remove("cart-open");
 });
 
 closeCheckout.addEventListener("click", function() {
     checkoutPanel.classList.remove("checkout-open");
+});
+
+const checkoutForm = document.querySelector("#checkoutForm");
+
+checkoutForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    alert("Your demo order has been submitted successfully");
+    cartItems.length = 0;
+
+    updateCart();
+
+    checkoutForm.reset();
+    checkoutPanel.classList.remove("checkout-open");
+    
 });
