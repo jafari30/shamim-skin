@@ -502,10 +502,36 @@ closeCheckout.addEventListener("click", function() {
 
 const checkoutForm = document.querySelector("#checkoutForm");
 
+const orderSuccess = document.querySelector("#orderSuccess");
+const orderSuccessClose = document.querySelector(".order-success-close");
+const successOverlay = document.querySelector("#successOverlay");
+
+function closeOrderSuccess() {
+    orderSuccess.classList.remove("show-success");
+    successOverlay.classList.remove("show-overlay");
+}
+
 checkoutForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    alert("Your demo order has been submitted successfully");
+    const customerName = document.querySelector("#checkoutName").value.trim();
+    const customerAddress = document.querySelector("#checkoutAddress").value.trim();
+    const customerEmail = document.querySelector("#checkoutEmail").value.trim();
+
+    if (customerName === "" || customerAddress === "" || customerEmail === "") {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
+        alert("Please enter your a valid email address");
+        return;
+    }
+
+    orderSuccess.classList.add("show-success");
+    successOverlay.classList.add("show-overlay");
+
+    
     cartItems.length = 0;
 
     updateCart();
@@ -513,4 +539,18 @@ checkoutForm.addEventListener("submit", function(event) {
     checkoutForm.reset();
     checkoutPanel.classList.remove("checkout-open");
     
+});
+
+orderSuccessClose.addEventListener("click", function() {
+    closeOrderSuccess();
+});
+
+successOverlay.addEventListener("click", function() {
+    closeOrderSuccess();
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeOrderSuccess();
+    }
 });

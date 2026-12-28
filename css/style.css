@@ -2026,11 +2026,37 @@ a {
 }
 
 .order-success-close:hover {
-
     background: #4F7058;
 }
 
 .order-success.show-success {
+    display: block; 
+}
 
+@keyframes successPopup {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%) scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.order-success.show-success {
+    animation: successPopup 0.6s ease-out forwards;
+}
+
+.success-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(25, 45, 35, 0.45);
+    backdrop-filter: blur(3px);
+    z-index: 9999;
+    display: none;
+}
+
+.success-overlay.show-overlay {
     display: block;
 }
