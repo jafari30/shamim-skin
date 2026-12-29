@@ -479,14 +479,31 @@ wishlistItemsContainer.addEventListener("click", function(event) {
 const checkoutButton = document.querySelector(".checkout-btn");
 const checkoutPanel = document.querySelector("#checkoutPanel");
 const closeCheckout = document.querySelector(".close-checkout");
+const backToCartButton = document.querySelector(".back-to-cart-btn");
 
 checkoutButton.addEventListener("click", function() {
-    console.log("Cheakout button click");
 
     if (cartItems.length === 0) {
         alert("Your cart is empty.");
         return;
     }
+    
+
+    const checkoutItemsContainer = document.querySelector("#checkoutItems");
+    checkoutItemsContainer.innerHTML = "";
+    cartItems.forEach(function(item) {
+        checkoutItemsContainer.innerHTML += `
+        <div class="checkout-summary-item">
+        <div class="checkout-summary-info">
+        <strong>${item.name}</strong>
+        <span>Quantity:${item.quantity}</span>
+        <span>Unit price:${item.price}</span>
+        </div>
+
+        <span class="checkout-summary-price">$${parseFloat(item.price.replace(/[^0-9.]/g, "")) * item.quantity}</span>
+        </div>
+        `;
+    });
 
 
     document.querySelector("#checkoutTotal").textContent = document.querySelector("#cartTotal").textContent;
@@ -495,6 +512,12 @@ checkoutButton.addEventListener("click", function() {
 
     cartPanel.classList.remove("cart-open");
 });
+
+backToCartButton.addEventListener("click", function(event) {
+    event.stopPropagation();
+        checkoutPanel.classList.remove("checkout-open");
+        cartPanel.classList.add("cart-open");
+    });
 
 closeCheckout.addEventListener("click", function() {
     checkoutPanel.classList.remove("checkout-open");
